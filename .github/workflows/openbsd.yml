@@ -1,4 +1,4 @@
-name: OpenBSD build and test
+name: CarsonBSD Forge build and ISO
 
 on:
   push:
@@ -10,28 +10,63 @@ permissions:
   contents: read
 
 jobs:
-  openbsd:
-    name: Build on OpenBSD
-    runs-on: macos-latest
+  build-and-iso:
+    name: Build OpenBSD utility and installer ISO
+    runs-on: ubuntu-latest
     steps:
       - name: Check out CarsonBSD Forge
         uses: actions/checkout@v4
 
-      - name: Build and test in an OpenBSD VM
+      - name: Build and test inside OpenBSD 8.0
+        id: openbsd
         uses: vmactions/openbsd-vm@v1
         with:
-          usesh: true
+          release: "8.0"
+          sync: nfs
           run: |
             set -eu
             uname -a
+            make clean
             make build
             make check
             mkdir -p artifacts
             cp src/forge-info/forge-info artifacts/forge-info
 
-      - name: Upload tested OpenBSD binary
+      - name: Install ISO tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso
+
+      - name: Build CarsonBSD Forge installation set and bootable ISO
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(tr -d '\r\n' < VERSION)"
+          mkdir -p artifacts/site-root/usr/local/bin
+          install -m 0755 artifacts/forge-info artifacts/site-root/usr/local/bin/forge-info
+          tar -czpf artifacts/site80.tgz -C artifacts/site-root .
+          cd artifacts
+          curl --fail --location --retry 3 --output install80.iso https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/install80.iso
+          curl --fail --location --retry 3 --output SHA256 https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256
+          EXPECTED="$(awk -F'= ' '/\(install80\.iso\)/ {print $2}' SHA256)"
+          test -n "$EXPECTED"
+          echo "$EXPECTED  install80.iso" | sha256sum --check --status
+          xorriso -indev install80.iso \
+            -outdev "CarsonBSD-Forge-${VERSION}-amd64.iso" \
+            -map site80.tgz /site80.tgz \
+            -boot_image any replay \
+            -commit
+          xorriso -indev "CarsonBSD-Forge-${VERSION}-amd64.iso" -find / -name site80.tgz -print
+          test -s "CarsonBSD-Forge-${VERSION}-amd64.iso"
+          sha256sum "CarsonBSD-Forge-${VERSION}-amd64.iso" site80.tgz > SHA256SUMS
+
+      - name: Upload CarsonBSD Forge ISO and build outputs
         uses: actions/upload-artifact@v4
         with:
-          name: carsonbsd-forge-openbsd-${{ github.sha }}
-          path: artifacts/forge-info
+          name: carsonbsd-forge-${{ github.sha }}
+          path: |
+            artifacts/CarsonBSD-Forge-*.iso
+            artifacts/site80.tgz
+            artifacts/forge-info
+            artifacts/SHA256SUMS
           if-no-files-found: error
