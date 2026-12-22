@@ -16,7 +16,7 @@ fi
 
 : "${OPENBSD_CVS_TAG:?Set OPENBSD_CVS_TAG to the source tag matching the installed OpenBSD release}"
 
-CVSROOT="${CVSROOT:-anoncvs@anoncvs.ca.openbsd.org:/cvs}"
+CVSROOT="${CVSROOT:-anoncvs@anoncvs1.usa.openbsd.org:/cvs}"
 ROOT_DIR=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 VENDOR_DIR="$ROOT_DIR/vendor/openbsd"
 
