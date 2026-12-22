@@ -1,0 +1,32 @@
+.Dd December 22, 2026
+.Dt FORGE-INFO 1
+.Os
+.Sh NAME
+.Nm forge-info
+.Nd display system and CarsonBSD Forge information
+.Sh SYNOPSIS
+.Nm
+.Op Fl version | Fl self-test
+.Sh DESCRIPTION
+The
+.Nm
+utility displays the version of the CarsonBSD Forge information utility and basic information about the running operating system.
+It uses the
+.Xr uname 3
+interface and does not modify system state.
+.Pp
+The options are as follows:
+.Bl -tag -width Ds
+.It Fl version
+Display the utility version and exit.
+.It Fl self-test
+Run a basic system-interface self-test and exit.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh AUTHORS
+.An CarsonBSD Forge Project
+.Sh HISTORY
+The
+.Nm
+utility first appeared in CarsonBSD Forge 0.1.0.
