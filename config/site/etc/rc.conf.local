@@ -1,0 +1,4 @@
+# CarsonBSD Forge graphical login configuration.
+# OpenBSD's xenodm display manager starts the stock X11 session at boot.
+# The installer must include the xbase, xshare, xfont, and xserv file sets.
+xenodm_flags=
