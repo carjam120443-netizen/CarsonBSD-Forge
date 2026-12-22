@@ -26,4 +26,4 @@ clean:
 
 fetch-src:
 	@test -n "$(OPENBSD_CVS_TAG)" || (echo "Set OPENBSD_CVS_TAG to the tag matching your installed OpenBSD release."; exit 1)
-	OPENBSD_CVS_TAG="$(OPENBSD_CVS_TAG)" ./scripts/fetch-openbsd-src.sh
+	OPENBSD_CVS_TAG="$(OPENBSD_CVS_TAG)" sh ./scripts/fetch-openbsd-src.sh
