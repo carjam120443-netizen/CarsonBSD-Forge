@@ -28,7 +28,24 @@ CarsonBSD Forge starts with the OpenBSD foundation and gradually introduces cust
 | Desktop | OpenBSD-supported graphical stack; custom experience planned |
 | Installer | OpenBSD installer initially; custom installer is a future goal |
 
-See [the architecture document](docs/ARCHITECTURE.md) for more detail.\n\n## Source tree and development\n\nThe repository now includes a top-level Makefile, a source-checkout helper, example configuration, kernel/patch notes, and the first original userland utility, forge-info. See [the source layout](docs/SOURCE-LAYOUT.md) and [build workflow](docs/BUILDING.md).\n\nInside the OpenBSD VM, build and test the original component with:\n\n    make build\n    make check\n\nOpenBSD base sources are fetched separately with CVS when needed. They are not copied into this repository; the helper stores them in the ignored vendor/openbsd/ directory. Read the [OpenBSD source-build FAQ](https://www.openbsd.org/faq/faq5.html) and [AnonCVS instructions](https://www.openbsd.org/anoncvs.html) first.
+See [the architecture document](docs/ARCHITECTURE.md) for more detail.
+
+## Automated builds
+
+GitHub Actions now boots an OpenBSD virtual machine whenever code is pushed or a pull request is opened. It builds and tests the original Forge utility, then uploads the tested OpenBSD executable as a workflow artifact.
+
+You do not need to install a compiler or run the build commands on your own computer just to check whether the project builds. Open the repository's **Actions** tab to see the run and download its artifact when the run succeeds.
+
+## Source tree and local development
+
+The repository includes a top-level Makefile, a source-checkout helper, example configuration, kernel/patch notes, and the first original userland utility, forge-info. See [the source layout](docs/SOURCE-LAYOUT.md) and [build workflow](docs/BUILDING.md).
+
+If you do use the OpenBSD VM locally, the commands are:
+
+    make build
+    make check
+
+OpenBSD base sources are fetched separately with CVS when needed. They are not copied into this repository; the helper stores them in the ignored vendor/openbsd/ directory. Read the [OpenBSD source-build FAQ](https://www.openbsd.org/faq/faq5.html) and [AnonCVS instructions](https://www.openbsd.org/anoncvs.html) first.
 
 ## Getting started
 
