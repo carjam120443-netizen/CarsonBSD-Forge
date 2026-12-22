@@ -47,32 +47,51 @@ jobs:
           install -m 0644 config/site/etc/rc.conf.local artifacts/site-root/etc/rc.conf.local
           tar --owner=0 --group=0 --numeric-owner -czpf artifacts/site80.tgz -C artifacts/site-root .
           cd artifacts
-          curl --fail --location --retry 3 --output install80.iso https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/install80.iso
-          curl --fail --location --retry 3 --output SHA256 https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256
-          EXPECTED="$(awk -F'= ' '/\(install80\.iso\)/ {print $2}' SHA256)"
-          test -n "$EXPECTED"
-          echo "$EXPECTED  install80.iso" | sha256sum --check --status
+          BASE_URL="https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64"
+          curl --fail --location --retry 3 --output install80.iso "$BASE_URL/install80.iso"
+          curl --fail --location --retry 3 --output SHA256 "$BASE_URL/SHA256"
+
+          verify_release_file() {
+            local file="$1"
+            local expected
+            expected="$(awk -v name="($file)" '$2 == name {print $4}' SHA256)"
+            test -n "$expected"
+            echo "$expected  $file" | sha256sum --check --status
+          }
+
+          verify_release_file install80.iso
+          for bootfile in cdbr cdboot; do
+            curl --fail --location --retry 3 --output "$bootfile" "$BASE_URL/$bootfile"
+            verify_release_file "$bootfile"
+          done
+
           mkdir -p openbsd-root
           xorriso -osirrox on -indev install80.iso -extract / openbsd-root
+          install -m 0644 cdbr openbsd-root/cdbr
+          install -m 0644 cdboot openbsd-root/cdboot
           test -s openbsd-root/cdbr
           test -s openbsd-root/cdboot
           cp site80.tgz openbsd-root/site80.tgz
+
           ISO="CarsonBSD-Forge-${VERSION}-amd64.iso"
           genisoimage -quiet -o "$ISO" \
             -V "CarsonBSD Forge" \
             -r -l \
             -no-emul-boot \
+            -boot-load-size 4 \
             -b cdbr \
             -c boot.catalog \
             openbsd-root
+
           test -s "$ISO"
           isoinfo -d -i "$ISO" | grep -q "El Torito"
           isoinfo -f -i "$ISO" | grep -Eiq '^/CDBOOT;1$'
+          isoinfo -f -i "$ISO" | grep -Eiq '^/CDBR;1$'
           xorriso -indev "$ISO" -report_el_torito plain
           xorriso -osirrox on -indev "$ISO" -extract /site80.tgz site80.from-iso.tgz
           cmp site80.tgz site80.from-iso.tgz
           rm site80.from-iso.tgz
-                    sha256sum "CarsonBSD-Forge-${VERSION}-amd64.iso" site80.tgz > SHA256SUMS
+          sha256sum "$ISO" site80.tgz > SHA256SUMS
 
       - name: Upload CarsonBSD Forge ISO and build outputs
         uses: actions/upload-artifact@v4
