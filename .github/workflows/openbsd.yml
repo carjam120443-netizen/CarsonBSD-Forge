@@ -35,7 +35,7 @@ jobs:
       - name: Install ISO tooling
         run: |
           sudo apt-get update
-          sudo apt-get install -y xorriso
+          sudo apt-get install -y xorriso genisoimage
 
       - name: Build CarsonBSD Forge installation set and bootable ISO
         shell: bash
@@ -52,17 +52,27 @@ jobs:
           EXPECTED="$(awk -F'= ' '/\(install80\.iso\)/ {print $2}' SHA256)"
           test -n "$EXPECTED"
           echo "$EXPECTED  install80.iso" | sha256sum --check --status
-          xorriso -indev install80.iso \
-            -outdev "CarsonBSD-Forge-${VERSION}-amd64.iso" \
-            -map site80.tgz /site80.tgz \
-            -boot_image any keep \
-            -commit
+          mkdir -p openbsd-root
+          xorriso -osirrox on -indev install80.iso -extract / openbsd-root
+          test -s openbsd-root/cdbr
+          test -s openbsd-root/cdboot
+          cp site80.tgz openbsd-root/site80.tgz
           ISO="CarsonBSD-Forge-${VERSION}-amd64.iso"
+          genisoimage -quiet -o "$ISO" \
+            -V "CarsonBSD Forge" \
+            -r -l \
+            -no-emul-boot \
+            -b cdbr \
+            -c boot.catalog \
+            openbsd-root
           test -s "$ISO"
+          isoinfo -d -i "$ISO" | grep -q "El Torito"
+          isoinfo -f -i "$ISO" | grep -Eiq '^/CDBOOT;1$'
+          xorriso -indev "$ISO" -report_el_torito plain
           xorriso -osirrox on -indev "$ISO" -extract /site80.tgz site80.from-iso.tgz
           cmp site80.tgz site80.from-iso.tgz
           rm site80.from-iso.tgz
-          sha256sum "CarsonBSD-Forge-${VERSION}-amd64.iso" site80.tgz > SHA256SUMS
+                    sha256sum "CarsonBSD-Forge-${VERSION}-amd64.iso" site80.tgz > SHA256SUMS
 
       - name: Upload CarsonBSD Forge ISO and build outputs
         uses: actions/upload-artifact@v4
