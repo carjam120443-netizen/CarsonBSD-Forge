@@ -56,8 +56,11 @@ jobs:
             -map site80.tgz /site80.tgz \
             -boot_image any replay \
             -commit
-          xorriso -indev "CarsonBSD-Forge-${VERSION}-amd64.iso" -find / -name site80.tgz -print
-          test -s "CarsonBSD-Forge-${VERSION}-amd64.iso"
+          ISO="CarsonBSD-Forge-${VERSION}-amd64.iso"
+          test -s "$ISO"
+          xorriso -osirrox on -indev "$ISO" -extract /site80.tgz site80.from-iso.tgz
+          cmp site80.tgz site80.from-iso.tgz
+          rm site80.from-iso.tgz
           sha256sum "CarsonBSD-Forge-${VERSION}-amd64.iso" site80.tgz > SHA256SUMS
 
       - name: Upload CarsonBSD Forge ISO and build outputs
