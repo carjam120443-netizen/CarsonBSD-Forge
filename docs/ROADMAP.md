@@ -14,16 +14,16 @@ This roadmap is a direction, not a promise that every item will ship.
 
 ## Phase 1 — Development environment
 
-- [ ] Establish a repeatable development workflow.
-- [ ] Keep project-authored files separate from upstream OpenBSD files.
+- [x] Establish initial repeatable development targets with the repository Makefile.
+- [x] Keep project-authored files separate from upstream OpenBSD files.
 - [ ] Document how to reproduce the development environment.
 - [ ] Create a way to test changes before using them in a VM.
 
 ## Phase 2 — First Carson components
 
-- [ ] Choose a small, self-contained utility as the first project component.
-- [ ] Create a consistent source tree for Carson-developed software.
-- [ ] Add documentation and tests alongside each component.
+- [x] Choose a small, self-contained utility as the first project component: forge-info.
+- [x] Create an initial source tree for Carson-developed software.
+- [x] Add initial documentation and a self-test alongside forge-info.
 - [ ] Track upstream dependencies and licenses.
 
 ## Phase 3 — System integration
