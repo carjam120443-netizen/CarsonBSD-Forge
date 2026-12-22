@@ -37,3 +37,6 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+# Upstream OpenBSD source is fetched separately and is not vendored in Git.
+/vendor/openbsd/
