@@ -1,0 +1,39 @@
+# Build output
+/build/
+/dist/
+/out/
+/obj/
+*.o
+*.core
+*.d
+
+# Downloaded OpenBSD installation media
+*.iso
+*.img
+*.tgz
+*.tar.gz
+*.zip
+/downloads/
+
+# VirtualBox virtual machines and runtime files
+*.vdi
+*.vhd
+*.vmdk
+*.vbox-prev
+*.sav
+*.vbox-tmp
+Logs/
+Snapshots/
+
+# Editor and operating-system noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
