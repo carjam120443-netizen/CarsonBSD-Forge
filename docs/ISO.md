@@ -14,9 +14,16 @@ The workflow:
 4. Packages the utility into `site80.tgz`, an OpenBSD custom installation set.
 5. Downloads the official OpenBSD 8.0 amd64 installer ISO and verifies its published SHA256 checksum.
 6. Adds `site80.tgz` to the installer ISO while replaying its boot configuration.
-7. Uploads the ISO, installation set, utility binary, and checksums as one workflow artifact.
+7. Adds a small `rc.conf.local` configuration that enables OpenBSD's built-in `xenodm` graphical login manager.
+8. Uploads the ISO, installation set, utility binary, and checksums as one workflow artifact.
 
-The resulting ISO boots the upstream OpenBSD installer. During installation, select the custom `site80.tgz` set to install the Forge utility at `/usr/local/bin/forge-info`. This is an OpenBSD-based installer with a CarsonBSD Forge customization set, not a replacement kernel or independently developed operating system.
+The resulting ISO boots the upstream OpenBSD installer. During installation:
+
+- Configure the detected network interface with automatic DHCP when using a normal home network or VirtualBox NAT. Do not assume every machine uses the same interface name; let the installer detect it.
+- Keep the `xbase`, `xshare`, `xfont`, and `xserv` file sets selected. These are OpenBSD's X11 base-system sets; they are not separate packages.
+- Select the custom `site80.tgz` set to install `/usr/local/bin/forge-info` and enable `xenodm` in `/etc/rc.conf.local`.
+
+After installation and reboot, OpenBSD should present its graphical `xenodm` login screen and default X11 session (the stock OpenBSD desktop/window-manager experience, not a custom CarsonUI desktop yet). Networking is configured by the OpenBSD installer using the interface and DHCP choice you make there; the project deliberately does not hard-code an interface name that may be wrong on another computer. This is an OpenBSD-based installer with a CarsonBSD Forge customization set, not a replacement kernel or independently developed operating system.
 
 ## Download
 
