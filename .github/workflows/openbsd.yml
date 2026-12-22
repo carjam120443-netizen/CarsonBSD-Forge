@@ -1,0 +1,37 @@
+name: OpenBSD build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  openbsd:
+    name: Build on OpenBSD
+    runs-on: macos-latest
+    steps:
+      - name: Check out CarsonBSD Forge
+        uses: actions/checkout@v4
+
+      - name: Build and test in an OpenBSD VM
+        uses: vmactions/openbsd-vm@v1
+        with:
+          usesh: true
+          run: |
+            set -eu
+            uname -a
+            make build
+            make check
+            mkdir -p artifacts
+            cp src/forge-info/forge-info artifacts/forge-info
+
+      - name: Upload tested OpenBSD binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: carsonbsd-forge-openbsd-${{ github.sha }}
+          path: artifacts/forge-info
+          if-no-files-found: error
