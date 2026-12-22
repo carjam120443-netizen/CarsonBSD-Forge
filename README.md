@@ -1,50 +1,58 @@
-# CarsonBSD-Forge
-A hybrid OpenBSD-based operating system project. CarsonBSD Forge starts with the OpenBSD foundation and gradually introduces custom Carson-developed components, utilities, system configurations, and desktop environments. Built to evolve into its own independent Unix-like operating system.
 # CarsonBSD Forge
-CarsonBSD Forge is an experimental operating system project that starts with OpenBSD and gradually introduces custom Carson-developed components, tools, utilities, and system configurations.
 
-The goal is to evolve beyond a customized OpenBSD installation into an increasingly independent Unix-like operating system.
+**An experimental OpenBSD-based operating system project.**
 
-## Project Goals
+CarsonBSD Forge starts with the OpenBSD foundation and gradually introduces custom Carson-developed components, utilities, system configurations, and desktop experiences. The long-term goal is to evolve from a customized OpenBSD-based system into a more independent Unix-like operating system.
 
-- Use OpenBSD as the initial foundation.
-- Develop custom CarsonBSD system components.
-- Introduce custom system utilities and tools.
-- Create a custom installation experience.
-- Develop a unique desktop environment.
-- Gradually replace selected upstream components.
-- Preserve security and stability wherever possible.
+> **Status:** Experimental — early development. Not intended for production use.
 
-## Architecture
+## Project goals
 
-| Component | Foundation |
+- Start from a working OpenBSD foundation.
+- Develop original CarsonBSD Forge utilities and system components.
+- Keep upstream and project-authored code clearly separated.
+- Build a custom system configuration and installation experience.
+- Explore a distinct desktop environment.
+- Replace upstream components only when a tested alternative is ready.
+- Preserve security, stability, and recoverability throughout development.
+
+## Initial architecture
+
+| Component | Initial foundation |
 |---|---|
 | Kernel | OpenBSD |
 | Base system | OpenBSD |
-| Package management | OpenBSD packages initially |
-| Shell | OpenBSD default, with custom tools |
-| Desktop | Planned custom environment |
-| Installer | Planned CarsonBSD installer |
+| Package management | OpenBSD packages |
+| Shell | OpenBSD default shell, with optional Carson tools |
+| System configuration | OpenBSD defaults, progressively customized |
+| Desktop | OpenBSD-supported graphical stack; custom experience planned |
+| Installer | OpenBSD installer initially; custom installer is a future goal |
 
-## Development Philosophy
+See [the architecture document](docs/ARCHITECTURE.md) for more detail.
 
-CarsonBSD Forge follows a gradual development approach.
+## Getting started
 
-Rather than rebuilding everything from scratch, the project will begin with a working OpenBSD foundation and progressively introduce independently developed components.
+The first development target is an isolated OpenBSD/amd64 virtual machine.
 
-## Development Status
+- [VirtualBox setup guide](docs/VIRTUALBOX.md)
+- [Development roadmap](docs/ROADMAP.md)
+- [Contribution guidelines](CONTRIBUTING.md)
 
-**Experimental — Early Development**
+Use the official [OpenBSD/amd64 download page](https://www.openbsd.org/amd64.html) and [installation guide](https://www.openbsd.org/faq/faq4.html) to obtain and install OpenBSD. Verify installation media using the checksums and signatures provided by the official mirrors.
 
-This project is not currently intended for production use.
+## Development philosophy
 
-## Repository
+CarsonBSD Forge is built incrementally. The project will first learn, configure, and extend the OpenBSD foundation before attempting larger replacements. A component should not be replaced merely for branding; a replacement needs a clear purpose, documentation, testing, and a recovery path.
 
-CarsonBSD Forge is developed independently from the existing CarsonBSD project.
+## Relationship to CarsonBSD
+
+CarsonBSD Forge is a separate project from the existing CarsonBSD repository.
 
 ## Licensing
 
-OpenBSD components retain their respective upstream licenses. Original CarsonBSD Forge components will use the license specified for those components.
+OpenBSD and other third-party components retain their respective upstream licenses and copyright notices. This repository does not currently declare one blanket license for all original project content. Licensing for original components will be stated explicitly when decided.
+
+Do not assume that upstream code or unlicensed original project files are available for unrestricted reuse.
 
 ---
 
