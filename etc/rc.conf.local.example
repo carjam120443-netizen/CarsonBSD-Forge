@@ -1,0 +1,6 @@
+# Example only: /etc/rc.conf.local is an OpenBSD system configuration file.
+# Review each service before enabling it.
+# This file is NOT installed or activated by CarsonBSD Forge.
+
+# Example service settings can be added here after the VM setup is understood.
+# Do not enable network-facing services without a clear need.
