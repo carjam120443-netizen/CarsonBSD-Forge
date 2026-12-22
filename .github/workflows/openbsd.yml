@@ -42,8 +42,9 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="$(tr -d '\r\n' < VERSION)"
-          mkdir -p artifacts/site-root/usr/local/bin
+          mkdir -p artifacts/site-root/usr/local/bin artifacts/site-root/etc
           install -m 0755 artifacts/forge-info artifacts/site-root/usr/local/bin/forge-info
+          install -m 0644 config/site/etc/rc.conf.local artifacts/site-root/etc/rc.conf.local
           tar -czpf artifacts/site80.tgz -C artifacts/site-root .
           cd artifacts
           curl --fail --location --retry 3 --output install80.iso https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/install80.iso
