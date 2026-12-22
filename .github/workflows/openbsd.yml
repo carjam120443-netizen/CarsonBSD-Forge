@@ -55,7 +55,7 @@ jobs:
           xorriso -indev install80.iso \
             -outdev "CarsonBSD-Forge-${VERSION}-amd64.iso" \
             -map site80.tgz /site80.tgz \
-            -boot_image any replay \
+            -boot_image any keep \
             -commit
           ISO="CarsonBSD-Forge-${VERSION}-amd64.iso"
           test -s "$ISO"
