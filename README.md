@@ -32,7 +32,7 @@ See [the architecture document](docs/ARCHITECTURE.md) for more detail.
 
 ## Automated builds
 
-GitHub Actions boots an OpenBSD 8.0 virtual machine whenever code is pushed or a pull request is opened. It builds and tests the original Forge utility, packages it as the `site80.tgz` custom installation set, and adds that set to a bootable OpenBSD installer ISO.
+GitHub Actions boots an OpenBSD 8.0 virtual machine whenever code is pushed or a pull request is opened. It builds and tests the original Forge utility, packages it as the `site80.tgz` custom installation set, and adds that set to a bootable OpenBSD installer ISO. The custom set enables OpenBSD's built-in X11 graphical login (`xenodm`); during installation, keep the X11 file sets selected and configure networking with DHCP when appropriate.
 
 You do not need to install a compiler or run the build commands on your own computer. Open the repository's **Actions** tab to see the run and download the ISO artifact when the run succeeds. See [the automated ISO guide](docs/ISO.md) for details.
 
