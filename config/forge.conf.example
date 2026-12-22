@@ -1,0 +1,8 @@
+# CarsonBSD Forge project configuration example.
+# This is documentation/template data, not a shell script.
+# Do not source this file from system startup.
+
+FORGE_NAME="CarsonBSD Forge"
+FORGE_CHANNEL="development"
+FORGE_COMPONENTS="forge-info"
+FORGE_LOG_LEVEL="info"
